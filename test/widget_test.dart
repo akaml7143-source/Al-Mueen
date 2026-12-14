@@ -40,7 +40,10 @@ void main() {
     await tester.pumpWidget(const AlMueenApp());
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text('ابدأ استخدام التطبيق'));
+    final startButton = find.text('ابدأ استخدام التطبيق');
+    await tester.ensureVisible(startButton);
+    await tester.pumpAndSettle();
+    await tester.tap(startButton);
     await tester.pumpAndSettle();
 
     expect(find.text('مرحباً بك في المعين'), findsOneWidget);
