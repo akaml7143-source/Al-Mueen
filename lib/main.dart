@@ -1391,7 +1391,12 @@ class AboutScreen extends StatelessWidget {
           const Text('المعين في اختبار المتقدمين للتعيين', style: TextStyle(color: forest, fontWeight: FontWeight.w900, fontSize: 20, height: 1.6)),
           const SizedBox(height: 8),
           const Text(
-            'أُعدّ الكتاب في قسم الشؤون الدينية – شعبة التبليغ الديني، ونُشر عن العتبة العباسية المقدسة. وتذكر صفحة بيانات النشر أن هذه هي الطبعة الأولى، سنة الطبع ١٤٤٦هـ – ٢٠٢٥م.',
+            'أُعدّ الكتاب في قسم الشؤون الدينية – شعبة التبليغ الديني، ونُشر عن العتبة العباسية المقدسة. تذكر صفحة بيانات النشر أنه الطبعة الأولى، سنة الطبع ١٤٤٦هـ / ٢٠٢٥م، وعدد النسخ ٣٠٠٠، وقياسه ١٤٫٨ × ٢١ سم. ويظهر في بيانات المصدر البريد الإلكتروني religious@alkafeel.net.',
+            style: TextStyle(color: ink, height: 1.9),
+          ),
+          const SizedBox(height: 8),
+          const Text(
+            'النسخة التي تمت مراجعتها هنا تتكون من ٢٥ صفحة PDF مصوّرة؛ وفيها صفحات الغلاف والعنوان والنشر والمقدمة، ثم متن الكتاب، وصفحة بيضاء، وفهرس المحتويات في الصفحة الأخيرة.',
             style: TextStyle(color: ink, height: 1.9),
           ),
           const SizedBox(height: 14),
@@ -1408,9 +1413,15 @@ class AboutScreen extends StatelessWidget {
             'النسخة المصوّرة المرفوعة من الكتاب دليل موضوعات وشرح، وليست مجموعة أسئلة امتحانية جاهزة. لذلك فإن بنك الأسئلة هنا تدريبي ومشتق من أبواب الدليل، ولا يُنسب إلى الكتاب على أنه نص أسئلته الأصلية. الشروح في التطبيق موجزة بالمعنى، ويُرجع إلى المصدر للتحقق من التفصيل والعبارة.',
             style: TextStyle(color: ink, height: 1.9),
           ),
+          const Text('نطاق التغطية', style: TextStyle(color: forest, fontWeight: FontWeight.w900, fontSize: 17)),
+          const SizedBox(height: 7),
+          const Text(
+            'يتضمن التطبيق تمهيد الكتاب، أبوابه العملية السبعة، أبوابه النظرية الأربعة عشر، ودليلاً لصفحات ملف PDF الخمس والعشرين، بما فيها الصفحات التمهيدية والبيضاء وصفحة المحتويات. بعض العناوين في فهرس المصدر أوسع من الجدول المطبوع؛ وقد وضع التطبيق تنبيهاً عند المواضع التي لم يقدم فيها الجدول تفصيلاً إضافياً.',
+            style: TextStyle(color: ink, height: 1.9),
+          ),
           const SizedBox(height: 16),
           const Divider(),
-          const Text('الإصدار الأول • 1.0.0', style: TextStyle(color: Color(0xFF78857F), fontSize: 11)),
+          const Text('الإصدار 1.0.1 • build 2', style: TextStyle(color: Color(0xFF78857F), fontSize: 11)),
         ],
       ),
     );
