@@ -86,7 +86,7 @@ jobs:
 
           "$AAPT" dump badging "$APK" | grep -F "package: name='com.akaml7143.almueen' versionCode='4' versionName='1.0.3'"
           "$AAPT" dump badging "$APK" | grep -F "sdkVersion:'24'"
-          "$AAPT" dump badging "$APK" | grep -F "application-label-ar:'المعين'"
+          "$AAPT" dump badging "$APK" | grep -F "application-label:'المعين'"
 
           ls -lh "$APK"
 
