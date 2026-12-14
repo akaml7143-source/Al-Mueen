@@ -183,7 +183,11 @@ class BookCoverCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(22),
         border: Border.all(color: gold, width: 2),
         boxShadow: [
-          BoxShadow(color: Colors.black.withOpacity(.22), blurRadius: 22, offset: const Offset(0, 12)),
+          BoxShadow(
+            color: Colors.black.withOpacity(.22),
+            blurRadius: 22,
+            offset: const Offset(0, 12),
+          ),
         ],
       ),
       child: Stack(
@@ -191,60 +195,97 @@ class BookCoverCard extends StatelessWidget {
           Positioned.fill(child: CustomPaint(painter: CoverPatternPainter())),
           Positioned.fill(
             child: Padding(
-              padding: const EdgeInsets.all(16),
+              padding: const EdgeInsets.all(12),
               child: Container(
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(15),
                   border: Border.all(color: gold.withOpacity(.65), width: 1),
                 ),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    const Icon(Icons.auto_awesome, color: goldSoft, size: 22),
-                    const SizedBox(height: 7),
-                    const Text(
-                      'المعين',
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 42,
-                        fontWeight: FontWeight.w900,
-                        letterSpacing: 1,
-                        shadows: [Shadow(color: Colors.black45, blurRadius: 8, offset: Offset(0, 2))],
-                      ),
-                    ),
-                    const SizedBox(height: 4),
-                    const Text(
-                      'في اختبار المتقدمين للتعيين',
-                      textAlign: TextAlign.center,
-                      style: TextStyle(color: goldSoft, fontSize: 16, fontWeight: FontWeight.w700),
-                    ),
-                    const SizedBox(height: 16),
-                    Container(
-                      width: 62,
-                      height: 62,
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        border: Border.all(color: gold, width: 1.5),
-                        color: Colors.white.withOpacity(.06),
-                      ),
-                      child: const Icon(Icons.account_balance, color: goldSoft, size: 36),
-                    ),
-                    const Spacer(),
-                    Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
-                      decoration: BoxDecoration(
-                        color: forest,
-                        borderRadius: BorderRadius.circular(30),
-                        border: Border.all(color: gold, width: 1),
-                      ),
-                      child: const Text(
-                        'قسم الشؤون الدينية • شعبة التبليغ الديني',
-                        textAlign: TextAlign.center,
-                        style: TextStyle(color: Colors.white, fontSize: 11, fontWeight: FontWeight.w700),
-                      ),
-                    ),
-                    const SizedBox(height: 10),
-                  ],
+                child: LayoutBuilder(
+                  builder: (context, constraints) {
+                    final scale = (constraints.maxHeight / 250).clamp(.62, 1.0);
+                    return Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      mainAxisSize: MainAxisSize.max,
+                      children: [
+                        Icon(
+                          Icons.auto_awesome,
+                          color: goldSoft,
+                          size: 22 * scale,
+                        ),
+                        SizedBox(height: 5 * scale),
+                        Text(
+                          'المعين',
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 42 * scale,
+                            fontWeight: FontWeight.w900,
+                            letterSpacing: 1,
+                            height: 1.05,
+                            shadows: const [
+                              Shadow(
+                                color: Colors.black45,
+                                blurRadius: 8,
+                                offset: Offset(0, 2),
+                              ),
+                            ],
+                          ),
+                        ),
+                        SizedBox(height: 4 * scale),
+                        Text(
+                          'في اختبار المتقدمين للتعيين',
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            color: goldSoft,
+                            fontSize: 16 * scale,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                        SizedBox(height: 10 * scale),
+                        Container(
+                          width: 62 * scale,
+                          height: 62 * scale,
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            border: Border.all(color: gold, width: 1.5),
+                            color: Colors.white.withOpacity(.06),
+                          ),
+                          child: Icon(
+                            Icons.account_balance,
+                            color: goldSoft,
+                            size: 36 * scale,
+                          ),
+                        ),
+                        SizedBox(height: 10 * scale),
+                        Padding(
+                          padding: EdgeInsets.symmetric(horizontal: 8 * scale),
+                          child: Container(
+                            padding: EdgeInsets.symmetric(
+                              horizontal: 10 * scale,
+                              vertical: 6 * scale,
+                            ),
+                            decoration: BoxDecoration(
+                              color: forest,
+                              borderRadius: BorderRadius.circular(30),
+                              border: Border.all(color: gold, width: 1),
+                            ),
+                            child: Text(
+                              'قسم الشؤون الدينية • شعبة التبليغ الديني',
+                              textAlign: TextAlign.center,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                color: Colors.white,
+                                fontSize: 11 * scale,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
+                    );
+                  },
                 ),
               ),
             ),
