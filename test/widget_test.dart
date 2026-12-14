@@ -130,6 +130,8 @@ void main() {
         scrollable: find.byType(Scrollable).first,
       );
       expect(quizButton, findsOneWidget, reason: section.title);
+      await tester.ensureVisible(quizButton);
+      await tester.pumpAndSettle();
       await tester.tap(quizButton);
       await tester.pumpAndSettle();
 
