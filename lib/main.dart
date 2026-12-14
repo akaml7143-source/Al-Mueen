@@ -370,7 +370,13 @@ class _AppShellState extends State<AppShell> {
         onToggleFavorite: _toggleFavorite,
       ),
       QuizTab(bestScore: _bestScore, onStartQuiz: _startQuiz),
-      MoreTab(favorites: _favorites, onOpenSection: _openSection),
+      MoreTab(
+        favorites: _favorites,
+        onOpenSection: _openSection,
+        onOpenPages: () => Navigator.of(context).push(
+          MaterialPageRoute<void>(builder: (_) => const PageGuideScreen()),
+        ),
+      ),
     ];
 
     return Scaffold(
@@ -1157,9 +1163,15 @@ class _QuizScreenState extends State<QuizScreen> {
 }
 
 class MoreTab extends StatelessWidget {
-  const MoreTab({super.key, required this.favorites, required this.onOpenSection});
+  const MoreTab({
+    super.key,
+    required this.favorites,
+    required this.onOpenSection,
+    required this.onOpenPages,
+  });
   final Set<String> favorites;
   final ValueChanged<StudySection> onOpenSection;
+  final VoidCallback onOpenPages;
 
   @override
   Widget build(BuildContext context) {
@@ -1173,6 +1185,13 @@ class MoreTab extends StatelessWidget {
             delegate: SliverChildListDelegate([
               const BookCoverCard(height: 210),
               const SizedBox(height: 18),
+              PrimaryActionCard(
+                icon: Icons.view_list_rounded,
+                title: 'دليل صفحات الملف',
+                subtitle: 'مراجعة الصفحات الـ٢٥ صفحةً صفحةً، بما فيها الصفحات التمهيدية والفهرس',
+                onTap: onOpenPages,
+              ),
+              const SizedBox(height: 10),
               PrimaryActionCard(
                 icon: Icons.info_outline,
                 title: 'عن الكتاب والتطبيق',
@@ -1195,6 +1214,164 @@ class MoreTab extends StatelessWidget {
           ),
         ),
       ],
+    );
+  }
+}
+
+class PageGuideScreen extends StatefulWidget {
+  const PageGuideScreen({super.key});
+
+  @override
+  State<PageGuideScreen> createState() => _PageGuideScreenState();
+}
+
+class _PageGuideScreenState extends State<PageGuideScreen> {
+  String _query = '';
+
+  @override
+  Widget build(BuildContext context) {
+    final filtered = bookPageNotes.where((page) {
+      final q = _query.trim();
+      if (q.isEmpty) return true;
+      return page.title.contains(q) ||
+          page.summary.contains(q) ||
+          page.printedPage.contains(q);
+    }).toList();
+
+    return Scaffold(
+      appBar: AppBar(title: const Text('دليل صفحات الملف')),
+      body: Column(
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 14, 16, 8),
+            child: TextField(
+              textDirection: TextDirection.rtl,
+              onChanged: (value) => setState(() => _query = value),
+              decoration: InputDecoration(
+                hintText: 'ابحث في عنوان أو ملخص الصفحة...',
+                prefixIcon: const Icon(Icons.search, color: forest),
+                filled: true,
+                fillColor: Colors.white,
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(14),
+                  borderSide: BorderSide.none,
+                ),
+              ),
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 4),
+            child: Row(
+              children: [
+                const Expanded(
+                  child: Text(
+                    'مراجعة جميع صفحات الملف',
+                    style: TextStyle(
+                      color: forest,
+                      fontWeight: FontWeight.w900,
+                      fontSize: 16,
+                    ),
+                  ),
+                ),
+                Text(
+                  '${filtered.length} / ${bookPageNotes.length}',
+                  style: const TextStyle(
+                    color: Color(0xFF77857F),
+                    fontSize: 12,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          Expanded(
+            child: ListView.separated(
+              padding: const EdgeInsets.fromLTRB(16, 8, 16, 20),
+              itemCount: filtered.length,
+              separatorBuilder: (_, __) => const SizedBox(height: 8),
+              itemBuilder: (context, index) {
+                final page = filtered[index];
+                return Container(
+                  padding: const EdgeInsets.all(14),
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(15),
+                    border: Border.all(color: const Color(0xFFE8E2D5)),
+                  ),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Container(
+                        width: 43,
+                        height: 48,
+                        decoration: BoxDecoration(
+                          color: forest,
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                        alignment: Alignment.center,
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Text(
+                              page.pdfPage.toString(),
+                              style: const TextStyle(
+                                color: Colors.white,
+                                fontSize: 16,
+                                fontWeight: FontWeight.w900,
+                              ),
+                            ),
+                            const Text(
+                              'PDF',
+                              style: TextStyle(
+                                color: goldSoft,
+                                fontSize: 8,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(width: 11),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              page.title,
+                              style: const TextStyle(
+                                color: forest,
+                                fontWeight: FontWeight.w900,
+                                fontSize: 14,
+                              ),
+                            ),
+                            const SizedBox(height: 3),
+                            Text(
+                              'رقم الصفحة المطبوع: ${page.printedPage}',
+                              style: const TextStyle(
+                                color: gold,
+                                fontSize: 10,
+                                fontWeight: FontWeight.w800,
+                              ),
+                            ),
+                            const SizedBox(height: 5),
+                            Text(
+                              page.summary,
+                              style: const TextStyle(
+                                color: ink,
+                                fontSize: 12,
+                                height: 1.7,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                );
+              },
+            ),
+          ),
+        ],
+      ),
     );
   }
 }
