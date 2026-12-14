@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:al_mueen/data/book_data.dart';
@@ -8,23 +9,61 @@ void main() {
     SharedPreferences.setMockInitialValues({});
   });
 
-  test('page guide covers all 25 PDF pages', () {
+  test('page guide covers all 25 PDF pages in order', () {
     expect(bookPageNotes, hasLength(25));
-    expect(bookPageNotes.map((page) => page.pdfPage).toSet(), hasLength(25));
-    expect(bookPageNotes.first.pdfPage, 1);
-    expect(bookPageNotes.last.pdfPage, 25);
+    expect(bookPageNotes.map((page) => page.pdfPage).toList(),
+        List<int>.generate(25, (index) => index + 1));
+    for (final page in bookPageNotes) {
+      expect(page.title.trim(), isNotEmpty, reason: 'PDF page ${page.pdfPage}');
+      expect(page.summary.trim(), isNotEmpty, reason: 'PDF page ${page.pdfPage}');
+    }
   });
 
-  test('every practice question belongs to an indexed section', () {
-    final sectionIds = studySections.map((section) => section.id).toSet();
-
+  test('all 22 book topics have summaries, points, and their own questions', () {
     expect(studySections, hasLength(22));
-    expect(questionBank, isNotEmpty);
+    expect(studySections.map((section) => section.id).toSet(), hasLength(22));
+
+    final sectionIds = studySections.map((section) => section.id).toSet();
+    expect(studySections.where((section) => section.group == 'الجانب العملي'),
+        hasLength(7));
+    expect(studySections.where((section) => section.group == 'الجانب النظري'),
+        hasLength(14));
+    expect(studySections.where((section) => section.group == 'تمهيد'),
+        hasLength(1));
+
+    for (final section in studySections) {
+      expect(section.title.trim(), isNotEmpty, reason: section.id);
+      expect(section.summary.trim(), isNotEmpty, reason: section.title);
+      expect(section.pages.trim(), isNotEmpty, reason: section.title);
+      expect(section.points, isNotEmpty, reason: section.title);
+      expect(section.points.every((point) => point.trim().isNotEmpty), isTrue,
+          reason: section.title);
+
+      final sectionQuestions = questionBank
+          .where((question) => question.sectionId == section.id)
+          .toList();
+      expect(sectionQuestions, isNotEmpty,
+          reason: 'No quiz questions for ${section.title}');
+    }
+
+    expect(
+      questionBank.every((question) => sectionIds.contains(question.sectionId)),
+      isTrue,
+    );
+  });
+
+  test('all practice questions have complete and valid answer data', () {
+    expect(questionBank, hasLength(59));
 
     for (final question in questionBank) {
-      expect(sectionIds, contains(question.sectionId));
-      expect(question.options, hasLength(4));
-      expect(question.answer, inInclusiveRange(0, question.options.length - 1));
+      expect(question.prompt.trim(), isNotEmpty);
+      expect(question.options, hasLength(4), reason: question.prompt);
+      expect(question.options.toSet(), hasLength(4), reason: question.prompt);
+      expect(question.options.every((option) => option.trim().isNotEmpty), isTrue,
+          reason: question.prompt);
+      expect(question.answer, inInclusiveRange(0, 3), reason: question.prompt);
+      expect(question.explanation.trim(), isNotEmpty, reason: question.prompt);
+      expect(question.page.trim(), isNotEmpty, reason: question.prompt);
     }
   });
 
@@ -52,5 +91,47 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('جميع موضوعات الدليل'), findsOneWidget);
+  });
+
+  testWidgets('every topic opens its own quiz screen', (tester) async {
+    for (final section in studySections) {
+      final questions = questionBank
+          .where((question) => question.sectionId == section.id)
+          .toList();
+      final navigatorKey = GlobalKey<NavigatorState>();
+
+      await tester.pumpWidget(
+        MaterialApp(
+          navigatorKey: navigatorKey,
+          home: SectionScreen(
+            section: section,
+            isFavorite: false,
+            onToggleFavorite: () {},
+            onStartQuiz: () {
+              navigatorKey.currentState!.push(
+                MaterialPageRoute<void>(
+                  builder: (_) => QuizScreen(
+                    questions: questions,
+                    title: section.title,
+                    onFinished: (_) {},
+                  ),
+                ),
+              );
+            },
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      final quizButton = find.text('اختبر نفسك في هذا الموضوع');
+      expect(quizButton, findsOneWidget, reason: section.title);
+      await tester.ensureVisible(quizButton);
+      await tester.tap(quizButton);
+      await tester.pumpAndSettle();
+
+      expect(find.text('السؤال 1'), findsOneWidget, reason: section.title);
+      expect(find.text(questions.first.prompt), findsOneWidget,
+          reason: section.title);
+    }
   });
 }
