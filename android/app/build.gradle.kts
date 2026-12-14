@@ -20,6 +20,16 @@ android {
         versionCode = flutter.versionCode
         versionName = flutter.versionName
     }
+
+    // Signed APKs are required by Android Package Installer.
+    // This CI build uses the Android debug certificate for direct installation.
+    // A persistent private release keystore should be configured before publishing
+    // updates through an app store or distributing upgrade builds.
+    buildTypes {
+        getByName("release") {
+            signingConfig = signingConfigs.getByName("debug")
+        }
+    }
 }
 
 flutter {
