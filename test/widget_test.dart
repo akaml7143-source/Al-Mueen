@@ -124,8 +124,12 @@ void main() {
       await tester.pumpAndSettle();
 
       final quizButton = find.text('اختبر نفسك في هذا الموضوع');
+      await tester.scrollUntilVisible(
+        quizButton,
+        400,
+        scrollable: find.byType(Scrollable).first,
+      );
       expect(quizButton, findsOneWidget, reason: section.title);
-      await tester.ensureVisible(quizButton);
       await tester.tap(quizButton);
       await tester.pumpAndSettle();
 
