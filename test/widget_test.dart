@@ -94,6 +94,11 @@ void main() {
   });
 
   testWidgets('every topic opens its own quiz screen', (tester) async {
+    tester.view.physicalSize = const Size(800, 2400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
     for (final section in studySections) {
       final questions = questionBank
           .where((question) => question.sectionId == section.id)
@@ -124,14 +129,7 @@ void main() {
       await tester.pumpAndSettle();
 
       final quizButton = find.text('اختبر نفسك في هذا الموضوع');
-      await tester.scrollUntilVisible(
-        quizButton,
-        400,
-        scrollable: find.byType(Scrollable).first,
-      );
       expect(quizButton, findsOneWidget, reason: section.title);
-      await tester.ensureVisible(quizButton);
-      await tester.pumpAndSettle();
       await tester.tap(quizButton);
       await tester.pumpAndSettle();
 
