@@ -10,9 +10,13 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: al-mueen-android-build-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build:
-    name: Build Android APK
+    name: Audit and build Android APK
     runs-on: ubuntu-latest
     steps:
       - name: Checkout source
@@ -31,8 +35,22 @@ jobs:
           channel: stable
           cache: true
 
+      - name: Clean previous outputs
+        run: flutter clean
+
       - name: Get Flutter packages
         run: flutter pub get
+
+      - name: Generate Android launcher icons from M_icon.png
+        run: dart run flutter_launcher_icons
+
+      - name: Verify generated launcher icon
+        run: |
+          test -s android/app/src/main/res/mipmap-mdpi/ic_launcher.png
+          test -s android/app/src/main/res/mipmap-hdpi/ic_launcher.png
+          test -s android/app/src/main/res/mipmap-xhdpi/ic_launcher.png
+          grep -q 'android:label="المعين"' android/app/src/main/AndroidManifest.xml
+          grep -q 'android:icon="@mipmap/ic_launcher"' android/app/src/main/AndroidManifest.xml
 
       - name: Install Gradle
         uses: gradle/actions/setup-gradle@v4
@@ -46,13 +64,21 @@ jobs:
       - name: Analyze Dart code
         run: flutter analyze --no-fatal-infos
 
-      - name: Build release APK
-        run: flutter build apk --release --build-name=1.0.1 --build-number=2
+      - name: Run Flutter tests
+        run: flutter test
+
+      - name: Build clean release APK
+        run: flutter build apk --release
+
+      - name: Verify APK output
+        run: |
+          test -s build/app/outputs/flutter-apk/app-release.apk
+          ls -lh build/app/outputs/flutter-apk/app-release.apk
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: Al-Mueen-APK
+          name: Al-Mueen-APK-v1.0.2-build3
           path: build/app/outputs/flutter-apk/app-release.apk
           if-no-files-found: error
           retention-days: 14
