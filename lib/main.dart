@@ -3,12 +3,12 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'data/book_data.dart';
 
-const Color forest = Color(0xFF073D36);
-const Color forestLight = Color(0xFF0F5A4E);
-const Color gold = Color(0xFFC49A45);
-const Color goldSoft = Color(0xFFE7D4A8);
-const Color paper = Color(0xFFF7F3E9);
-const Color ink = Color(0xFF20332F);
+const Color forest = Color(0xFF173B55);
+const Color forestLight = Color(0xFF147782);
+const Color gold = Color(0xFFD79B2E);
+const Color goldSoft = Color(0xFFF7E9C9);
+const Color paper = Color(0xFFF3F7FA);
+const Color ink = Color(0xFF263A4A);
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -33,7 +33,8 @@ class AlMueenApp extends StatelessWidget {
           brightness: Brightness.light,
           primary: forest,
           secondary: gold,
-          surface: paper,
+          surface: Colors.white,
+          error: const Color(0xFFB94C45),
         ),
         scaffoldBackgroundColor: paper,
         appBarTheme: const AppBarTheme(
@@ -41,14 +42,51 @@ class AlMueenApp extends StatelessWidget {
           foregroundColor: Colors.white,
           centerTitle: true,
           elevation: 0,
+          scrolledUnderElevation: 1,
+          titleTextStyle: TextStyle(
+            color: Colors.white,
+            fontSize: 18,
+            fontWeight: FontWeight.w800,
+          ),
+          iconTheme: IconThemeData(color: Colors.white),
+        ),
+        inputDecorationTheme: InputDecorationTheme(
+          filled: true,
+          fillColor: Colors.white,
+          hintStyle: const TextStyle(color: Color(0xFF8797A4), fontSize: 13),
+          contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+          border: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(15),
+            borderSide: const BorderSide(color: Color(0xFFE1E9EF)),
+          ),
+          enabledBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(15),
+            borderSide: const BorderSide(color: Color(0xFFE1E9EF)),
+          ),
+          focusedBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(15),
+            borderSide: const BorderSide(color: forestLight, width: 1.6),
+          ),
         ),
         textTheme: const TextTheme(
-          headlineSmall: TextStyle(color: forest, fontWeight: FontWeight.w800, height: 1.4),
-          titleLarge: TextStyle(color: forest, fontWeight: FontWeight.w800),
-          titleMedium: TextStyle(color: forest, fontWeight: FontWeight.w700),
-          bodyLarge: TextStyle(color: ink, height: 1.85, fontSize: 16),
-          bodyMedium: TextStyle(color: ink, height: 1.75, fontSize: 14),
+          headlineSmall: TextStyle(color: forest, fontWeight: FontWeight.w900, height: 1.35),
+          titleLarge: TextStyle(color: forest, fontWeight: FontWeight.w900, fontSize: 20),
+          titleMedium: TextStyle(color: forest, fontWeight: FontWeight.w800, fontSize: 16),
+          bodyLarge: TextStyle(color: ink, height: 1.9, fontSize: 16),
+          bodyMedium: TextStyle(color: ink, height: 1.8, fontSize: 14),
         ),
+        navigationBarTheme: NavigationBarThemeData(
+          backgroundColor: Colors.white,
+          indicatorColor: goldSoft,
+          height: 72,
+          labelTextStyle: WidgetStateProperty.resolveWith((states) =>
+              TextStyle(
+                color: states.contains(WidgetState.selected) ? forest : const Color(0xFF718494),
+                fontSize: 11,
+                fontWeight: states.contains(WidgetState.selected) ? FontWeight.w800 : FontWeight.w600,
+              )),
+        ),
+        dividerColor: const Color(0xFFE3EAF0),
       ),
       home: const IntroGate(),
     );
@@ -131,7 +169,7 @@ class IntroductionScreen extends StatelessWidget {
                     const Text(
                       'ينظم الكتاب مادته في جانب عملي يتناول أحكام العبادة، وجانب نظري يعرض أصول الدين وفروعه ومسائل دينية أساسية. وقد روعي في هذا التطبيق ترتيب الموضوعات على وفق فهرس الكتاب.',
                       textAlign: TextAlign.center,
-                      style: TextStyle(color: Color(0xFFE8E5D9), height: 1.9, fontSize: 14),
+                      style: TextStyle(color: Color(0xFFE5EDF2), height: 1.9, fontSize: 14),
                     ),
                     const SizedBox(height: 24),
                     SizedBox(
@@ -178,13 +216,13 @@ class BookCoverCard extends StatelessWidget {
         gradient: const LinearGradient(
           begin: Alignment.topRight,
           end: Alignment.bottomLeft,
-          colors: [Color(0xFF0E5A50), Color(0xFF063A34), Color(0xFF032B27)],
+          colors: [Color(0xFF1A5064), Color(0xFF146E79), Color(0xFF123B53)],
         ),
         borderRadius: BorderRadius.circular(22),
         border: Border.all(color: gold, width: 2),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(.22),
+            color: Colors.black.withValues(alpha: .22),
             blurRadius: 22,
             offset: const Offset(0, 12),
           ),
@@ -199,7 +237,7 @@ class BookCoverCard extends StatelessWidget {
               child: Container(
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(15),
-                  border: Border.all(color: gold.withOpacity(.65), width: 1),
+                  border: Border.all(color: gold.withValues(alpha: .65), width: 1),
                 ),
                 child: LayoutBuilder(
                   builder: (context, constraints) {
@@ -249,7 +287,7 @@ class BookCoverCard extends StatelessWidget {
                           decoration: BoxDecoration(
                             shape: BoxShape.circle,
                             border: Border.all(color: gold, width: 1.5),
-                            color: Colors.white.withOpacity(.06),
+                            color: Colors.white.withValues(alpha: .06),
                           ),
                           child: Icon(
                             Icons.account_balance,
@@ -300,7 +338,7 @@ class CoverPatternPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final paint = Paint()
-      ..color = gold.withOpacity(.12)
+      ..color = gold.withValues(alpha: .12)
       ..style = PaintingStyle.stroke
       ..strokeWidth = 1;
     for (double x = -size.height; x < size.width + size.height; x += 30) {
@@ -308,7 +346,7 @@ class CoverPatternPainter extends CustomPainter {
       canvas.drawLine(Offset(x, size.height), Offset(x + size.height, 0), paint);
     }
     final circlePaint = Paint()
-      ..color = gold.withOpacity(.12)
+      ..color = gold.withValues(alpha: .12)
       ..style = PaintingStyle.stroke
       ..strokeWidth = 1;
     for (double x = 18; x < size.width; x += 48) {
@@ -519,7 +557,7 @@ class HomeTab extends StatelessWidget {
               const SizedBox(height: 8),
               const Text(
                 'ملاحظة: صياغة الشرح والأسئلة في التطبيق تعليمية موجزة وبالمعنى، مع المحافظة على عناوين الكتاب ومواضعها. يُرجع إلى المرجع عند الحاجة إلى اللفظ والتفصيل.',
-                style: TextStyle(color: Color(0xFF64736E), fontSize: 11, height: 1.7),
+                style: TextStyle(color: Color(0xFF657B8C), fontSize: 11, height: 1.7),
               ),
             ]),
           ),
@@ -542,7 +580,7 @@ class SectionHeading extends StatelessWidget {
         Text(title, style: Theme.of(context).textTheme.titleLarge),
         if (subtitle != null) ...[
           const SizedBox(height: 3),
-          Text(subtitle!, style: const TextStyle(color: Color(0xFF71817C), fontSize: 12)),
+          Text(subtitle!, style: const TextStyle(color: Color(0xFF6B8090), fontSize: 12)),
         ],
       ],
     );
@@ -561,8 +599,11 @@ class MetricCard extends StatelessWidget {
       padding: const EdgeInsets.symmetric(vertical: 13, horizontal: 7),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(15),
-        border: Border.all(color: const Color(0xFFE9E3D5)),
+        borderRadius: BorderRadius.circular(18),
+        border: Border.all(color: const Color(0xFFE1E9EF)),
+        boxShadow: const [
+          BoxShadow(color: Color(0x0D173B55), blurRadius: 14, offset: Offset(0, 5)),
+        ],
       ),
       child: Column(
         children: [
@@ -609,7 +650,7 @@ class PrimaryActionCard extends StatelessWidget {
                 width: 48,
                 height: 48,
                 decoration: BoxDecoration(
-                  color: accent ? Colors.white.withOpacity(.1) : goldSoft.withOpacity(.45),
+                  color: accent ? Colors.white.withValues(alpha: .1) : goldSoft.withValues(alpha: .45),
                   borderRadius: BorderRadius.circular(15),
                 ),
                 child: Icon(icon, color: accent ? goldSoft : forest, size: 25),
@@ -746,7 +787,9 @@ class SectionTile extends StatelessWidget {
   Widget build(BuildContext context) {
     return Material(
       color: Colors.white,
-      borderRadius: BorderRadius.circular(16),
+      borderRadius: BorderRadius.circular(18),
+      elevation: 0.5,
+      shadowColor: const Color(0x14173B55),
       child: InkWell(
         borderRadius: BorderRadius.circular(16),
         onTap: onTap,
@@ -757,7 +800,7 @@ class SectionTile extends StatelessWidget {
               Container(
                 width: 42,
                 height: 42,
-                decoration: BoxDecoration(color: goldSoft.withOpacity(.42), borderRadius: BorderRadius.circular(13)),
+                decoration: BoxDecoration(color: goldSoft.withValues(alpha: .42), borderRadius: BorderRadius.circular(13)),
                 child: Icon(section.group == 'الجانب العملي' ? Icons.pan_tool_alt_outlined : Icons.menu_book_rounded, color: forest),
               ),
               const SizedBox(width: 11),
@@ -820,7 +863,14 @@ class SectionScreen extends StatelessWidget {
         children: [
           Container(
             padding: const EdgeInsets.all(16),
-            decoration: BoxDecoration(color: forest, borderRadius: BorderRadius.circular(18)),
+            decoration: BoxDecoration(
+              gradient: const LinearGradient(
+                colors: [forest, forestLight],
+                begin: Alignment.topRight,
+                end: Alignment.bottomLeft,
+              ),
+              borderRadius: BorderRadius.circular(20),
+            ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -1034,7 +1084,7 @@ class _QuizScreenState extends State<QuizScreen> {
                   child: LinearProgressIndicator(
                     value: progress,
                     minHeight: 8,
-                    backgroundColor: const Color(0xFFE6E0D2),
+                    backgroundColor: const Color(0xFFE4EBF0),
                     color: gold,
                   ),
                 ),
@@ -1064,10 +1114,10 @@ class _QuizScreenState extends State<QuizScreen> {
             Color fill = Colors.white;
             if (_selected != null && isCorrect) {
               border = const Color(0xFF4A9A70);
-              fill = const Color(0xFFEAF5EE);
+              fill = const Color(0xFFE7F5F2);
             } else if (isChosen && !isCorrect) {
               border = const Color(0xFFC46A58);
-              fill = const Color(0xFFFFF0ED);
+              fill = const Color(0xFFFFF1E9);
             }
             return Padding(
               padding: const EdgeInsets.only(bottom: 10),
@@ -1087,7 +1137,7 @@ class _QuizScreenState extends State<QuizScreen> {
                         width: 28,
                         height: 28,
                         alignment: Alignment.center,
-                        decoration: BoxDecoration(color: goldSoft.withOpacity(.6), shape: BoxShape.circle),
+                        decoration: BoxDecoration(color: goldSoft.withValues(alpha: .6), shape: BoxShape.circle),
                         child: Text(String.fromCharCode(0x0623 + entry.key), style: const TextStyle(color: forest, fontWeight: FontWeight.w900)),
                       ),
                       const SizedBox(width: 11),
@@ -1104,7 +1154,7 @@ class _QuizScreenState extends State<QuizScreen> {
             const SizedBox(height: 2),
             Container(
               padding: const EdgeInsets.all(13),
-              decoration: BoxDecoration(color: const Color(0xFFF0EBDD), borderRadius: BorderRadius.circular(14)),
+              decoration: BoxDecoration(color: const Color(0xFFEDF4F7), borderRadius: BorderRadius.circular(14)),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -1148,7 +1198,14 @@ class _QuizScreenState extends State<QuizScreen> {
         children: [
           Container(
             padding: const EdgeInsets.all(22),
-            decoration: BoxDecoration(color: forest, borderRadius: BorderRadius.circular(22)),
+            decoration: BoxDecoration(
+              gradient: const LinearGradient(
+                colors: [forest, forestLight],
+                begin: Alignment.topRight,
+                end: Alignment.bottomLeft,
+              ),
+              borderRadius: BorderRadius.circular(22),
+            ),
             child: Column(
               children: [
                 const Icon(Icons.emoji_events_rounded, color: goldSoft, size: 48),
@@ -1336,7 +1393,7 @@ class _PageGuideScreenState extends State<PageGuideScreen> {
                   decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(15),
-                    border: Border.all(color: const Color(0xFFE8E2D5)),
+                    border: Border.all(color: const Color(0xFFE1E9EF)),
                   ),
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -1462,7 +1519,7 @@ class AboutScreen extends StatelessWidget {
           ),
           const SizedBox(height: 16),
           const Divider(),
-          const Text('الإصدار 1.0.1 • build 2', style: TextStyle(color: Color(0xFF78857F), fontSize: 11)),
+          const Text('الإصدار 1.1.0 • build 5', style: TextStyle(color: Color(0xFF78857F), fontSize: 11)),
         ],
       ),
     );
