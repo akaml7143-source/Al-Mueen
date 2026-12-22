@@ -9,7 +9,7 @@ void main() {
     SharedPreferences.setMockInitialValues({});
   });
 
-  test('page guide covers all 25 PDF pages in order', () {
+  test('page guide registry contains 25 ordered entries', () {
     expect(bookPageNotes, hasLength(25));
     expect(bookPageNotes.map((page) => page.pdfPage).toList(),
         List<int>.generate(25, (index) => index + 1));
@@ -19,7 +19,7 @@ void main() {
     }
   });
 
-  test('all 22 book topics have summaries, points, and their own questions', () {
+  test('all 22 indexed topics have summaries, points, and their own questions', () {
     expect(studySections, hasLength(22));
     expect(studySections.map((section) => section.id).toSet(), hasLength(22));
 
