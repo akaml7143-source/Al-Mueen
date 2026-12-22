@@ -102,6 +102,61 @@ void main() {
     expect(find.text('جميع موضوعات الدليل'), findsOneWidget);
   });
 
+  testWidgets('home and navigation remain usable on phone and tablet layouts', (tester) async {
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await tester.pumpWidget(const MaterialApp(home: AppShell()));
+    await tester.pumpAndSettle();
+    expect(find.text('مرحباً بك في المعين'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+
+    await tester.tap(find.text('الفهرس'));
+    await tester.pumpAndSettle();
+    expect(find.text('جميع موضوعات الدليل'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+
+    await tester.tap(find.text('الاختبار'));
+    await tester.pumpAndSettle();
+    expect(find.text('الاختبار الشامل'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+
+    tester.view.physicalSize = const Size(800, 1280);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('المزيد'));
+    await tester.pumpAndSettle();
+    expect(find.text('دليل صفحات الملف'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('quiz answers show feedback and a final result', (tester) async {
+    final question = questionBank.first;
+    var finishedScore = -1;
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: QuizScreen(
+          questions: [question],
+          title: 'اختبار تجريبي',
+          onFinished: (score) => finishedScore = score,
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text(question.options[question.answer]));
+    await tester.pumpAndSettle();
+    expect(find.text('إجابة صحيحة'), findsOneWidget);
+
+    await tester.tap(find.text('عرض النتيجة'));
+    await tester.pumpAndSettle();
+    expect(find.text('1 من 1'), findsOneWidget);
+    expect(finishedScore, 1);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('every topic opens its own quiz screen', (tester) async {
     tester.view.physicalSize = const Size(800, 2400);
     tester.view.devicePixelRatio = 1;
