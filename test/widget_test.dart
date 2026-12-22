@@ -150,7 +150,10 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('إجابة صحيحة'), findsOneWidget);
 
-    await tester.tap(find.text('عرض النتيجة'));
+    final resultButton = find.text('عرض النتيجة');
+    await tester.ensureVisible(resultButton);
+    await tester.pumpAndSettle();
+    await tester.tap(resultButton);
     await tester.pumpAndSettle();
     expect(find.text('1 من 1'), findsOneWidget);
     expect(finishedScore, 1);
