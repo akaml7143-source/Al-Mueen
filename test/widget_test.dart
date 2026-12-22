@@ -42,8 +42,8 @@ void main() {
       final sectionQuestions = questionBank
           .where((question) => question.sectionId == section.id)
           .toList();
-      expect(sectionQuestions, isNotEmpty,
-          reason: 'No quiz questions for ${section.title}');
+      expect(sectionQuestions.length, greaterThanOrEqualTo(4),
+          reason: 'Insufficient quiz questions for ${section.title}');
     }
 
     expect(
@@ -53,7 +53,8 @@ void main() {
   });
 
   test('all practice questions have complete and valid answer data', () {
-    expect(questionBank, hasLength(59));
+    expect(questionBank, hasLength(103));
+    expect(questionBank.map((question) => question.prompt).toSet(), hasLength(103));
 
     for (final question in questionBank) {
       expect(question.prompt.trim(), isNotEmpty);
@@ -65,6 +66,14 @@ void main() {
       expect(question.explanation.trim(), isNotEmpty, reason: question.prompt);
       expect(question.page.trim(), isNotEmpty, reason: question.prompt);
     }
+  });
+
+  test('question bank is balanced across practical and theoretical sections', () {
+    for (final section in studySections) {
+      final count = questionBank.where((q) => q.sectionId == section.id).length;
+      expect(count, greaterThanOrEqualTo(4), reason: section.title);
+    }
+    expect(questionBank.length, greaterThan(100));
   });
 
   testWidgets('first launch displays the Arabic introduction', (tester) async {
