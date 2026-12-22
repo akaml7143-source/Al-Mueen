@@ -3,12 +3,12 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'data/book_data.dart';
 
-const Color forest = Color(0xFF173B55);
-const Color forestLight = Color(0xFF147782);
-const Color gold = Color(0xFFD79B2E);
-const Color goldSoft = Color(0xFFF7E9C9);
-const Color paper = Color(0xFFF3F7FA);
-const Color ink = Color(0xFF263A4A);
+const Color forest = Color(0xFF123F43);
+const Color forestLight = Color(0xFF176B68);
+const Color gold = Color(0xFFC69A45);
+const Color goldSoft = Color(0xFFF3E8D0);
+const Color paper = Color(0xFFF7F6F1);
+const Color ink = Color(0xFF273638);
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -53,11 +53,11 @@ class AlMueenApp extends StatelessWidget {
         inputDecorationTheme: InputDecorationTheme(
           filled: true,
           fillColor: Colors.white,
-          hintStyle: const TextStyle(color: Color(0xFF8797A4), fontSize: 13),
+          hintStyle: const TextStyle(color: Color(0xFF687A78), fontSize: 14),
           contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
           border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(15),
-            borderSide: const BorderSide(color: Color(0xFFE1E9EF)),
+            borderSide: const BorderSide(color: Color(0xFFE5E1D7)),
           ),
           enabledBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(15),
@@ -72,8 +72,8 @@ class AlMueenApp extends StatelessWidget {
           headlineSmall: TextStyle(color: forest, fontWeight: FontWeight.w900, height: 1.35),
           titleLarge: TextStyle(color: forest, fontWeight: FontWeight.w900, fontSize: 20),
           titleMedium: TextStyle(color: forest, fontWeight: FontWeight.w800, fontSize: 16),
-          bodyLarge: TextStyle(color: ink, height: 1.9, fontSize: 16),
-          bodyMedium: TextStyle(color: ink, height: 1.8, fontSize: 14),
+          bodyLarge: TextStyle(color: ink, height: 1.85, fontSize: 17),
+          bodyMedium: TextStyle(color: ink, height: 1.8, fontSize: 15),
         ),
         navigationBarTheme: NavigationBarThemeData(
           backgroundColor: Colors.white,
@@ -86,7 +86,7 @@ class AlMueenApp extends StatelessWidget {
                 fontWeight: states.contains(WidgetState.selected) ? FontWeight.w800 : FontWeight.w600,
               )),
         ),
-        dividerColor: const Color(0xFFE3EAF0),
+        dividerColor: const Color(0xFFE5E1D7),
       ),
       home: const IntroGate(),
     );
@@ -216,7 +216,7 @@ class BookCoverCard extends StatelessWidget {
         gradient: const LinearGradient(
           begin: Alignment.topRight,
           end: Alignment.bottomLeft,
-          colors: [Color(0xFF1A5064), Color(0xFF146E79), Color(0xFF123B53)],
+          colors: [Color(0xFF1B6662), Color(0xFF176B68), Color(0xFF123F43)],
         ),
         borderRadius: BorderRadius.circular(22),
         border: Border.all(color: gold, width: 2),
@@ -600,9 +600,9 @@ class MetricCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: const Color(0xFFE1E9EF)),
+        border: Border.all(color: const Color(0xFFE5E1D7)),
         boxShadow: const [
-          BoxShadow(color: Color(0x0D173B55), blurRadius: 14, offset: Offset(0, 5)),
+          BoxShadow(color: Color(0x0D123F43), blurRadius: 14, offset: Offset(0, 5)),
         ],
       ),
       child: Column(
@@ -1084,7 +1084,7 @@ class _QuizScreenState extends State<QuizScreen> {
                   child: LinearProgressIndicator(
                     value: progress,
                     minHeight: 8,
-                    backgroundColor: const Color(0xFFE4EBF0),
+                    backgroundColor: const Color(0xFFE8E5DC),
                     color: gold,
                   ),
                 ),
@@ -1110,7 +1110,7 @@ class _QuizScreenState extends State<QuizScreen> {
           ..._question.options.asMap().entries.map((entry) {
             final isChosen = _selected == entry.key;
             final isCorrect = _question.answer == entry.key;
-            Color border = const Color(0xFFE1E9EF);
+            Color border = const Color(0xFFE5E1D7);
             Color fill = Colors.white;
             if (_selected != null && isCorrect) {
               border = const Color(0xFF4A9A70);

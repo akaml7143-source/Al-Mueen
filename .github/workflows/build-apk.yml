@@ -84,7 +84,7 @@ jobs:
           "$APKSIGNER" verify --verbose "$APK"
           "$APKSIGNER" verify --print-certs "$APK"
 
-          "$AAPT" dump badging "$APK" | grep -F "package: name='com.akaml7143.almueen' versionCode='5' versionName='1.1.0'"
+          "$AAPT" dump badging "$APK" | grep -F "package: name='com.akaml7143.almueen' versionCode='6' versionName='1.1.1'"
           "$AAPT" dump badging "$APK" | grep -F "sdkVersion:'24'"
           "$AAPT" dump badging "$APK" | grep -F "application-label:'المعين'"
 
@@ -93,7 +93,7 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: Al-Mueen-APK-v1.1.0-build5
+          name: Al-Mueen-APK-v1.1.1-build6
           path: build/app/outputs/flutter-apk/app-release.apk
           if-no-files-found: error
           retention-days: 14

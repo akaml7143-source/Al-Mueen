@@ -53,8 +53,8 @@ void main() {
   });
 
   test('all practice questions have complete and valid answer data', () {
-    expect(questionBank, hasLength(103));
-    expect(questionBank.map((question) => question.prompt).toSet(), hasLength(103));
+    expect(questionBank, hasLength(125));
+    expect(questionBank.map((question) => question.prompt).toSet(), hasLength(125));
 
     for (final question in questionBank) {
       expect(question.prompt.trim(), isNotEmpty);
@@ -71,9 +71,9 @@ void main() {
   test('question bank is balanced across practical and theoretical sections', () {
     for (final section in studySections) {
       final count = questionBank.where((q) => q.sectionId == section.id).length;
-      expect(count, greaterThanOrEqualTo(4), reason: section.title);
+      expect(count, greaterThanOrEqualTo(5), reason: section.title);
     }
-    expect(questionBank.length, greaterThan(100));
+    expect(questionBank.length, greaterThan(120));
   });
 
   testWidgets('first launch displays the Arabic introduction', (tester) async {
@@ -150,6 +150,8 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('إجابة صحيحة'), findsOneWidget);
 
+    await tester.drag(find.byType(ListView), const Offset(0, -900));
+    await tester.pumpAndSettle();
     final resultButton = find.text('عرض النتيجة');
     await tester.ensureVisible(resultButton);
     await tester.pumpAndSettle();
