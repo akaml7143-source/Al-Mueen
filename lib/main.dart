@@ -611,7 +611,7 @@ class MetricCard extends StatelessWidget {
           const SizedBox(height: 5),
           Text(value, style: const TextStyle(color: forest, fontSize: 20, fontWeight: FontWeight.w900)),
           const SizedBox(height: 2),
-          Text(label, textAlign: TextAlign.center, style: const TextStyle(color: Color(0xFF72817B), fontSize: 10)),
+          Text(label, textAlign: TextAlign.center, style: const TextStyle(color: Color(0xFF6B8090), fontSize: 10)),
         ],
       ),
     );
@@ -662,7 +662,7 @@ class PrimaryActionCard extends StatelessWidget {
                   children: [
                     Text(title, style: TextStyle(color: accent ? Colors.white : forest, fontWeight: FontWeight.w800, fontSize: 15)),
                     const SizedBox(height: 4),
-                    Text(subtitle, style: TextStyle(color: accent ? Colors.white70 : const Color(0xFF74837D), fontSize: 11, height: 1.5)),
+                    Text(subtitle, style: TextStyle(color: accent ? Colors.white70 : const Color(0xFF6B8090), fontSize: 11, height: 1.5)),
                   ],
                 ),
               ),
@@ -741,7 +741,7 @@ class _IndexTabState extends State<IndexTab> {
               Row(
                 children: [
                   const Expanded(child: SectionHeading(title: 'جميع موضوعات الدليل')),
-                  Text(filtered.length.toString() + ' موضوع', style: const TextStyle(color: Color(0xFF77857F), fontSize: 12)),
+                  Text(filtered.length.toString() + ' موضوع', style: const TextStyle(color: Color(0xFF6B8090), fontSize: 12)),
                 ],
               ),
               const SizedBox(height: 10),
@@ -810,7 +810,7 @@ class SectionTile extends StatelessWidget {
                   children: [
                     Text(section.title, style: const TextStyle(color: forest, fontWeight: FontWeight.w800, fontSize: 14)),
                     const SizedBox(height: 3),
-                    Text(section.group + ' • صفحات ' + section.pages, style: const TextStyle(color: Color(0xFF7A8982), fontSize: 10)),
+                    Text(section.group + ' • صفحات ' + section.pages, style: const TextStyle(color: Color(0xFF6B8090), fontSize: 10)),
                   ],
                 ),
               ),
@@ -818,7 +818,7 @@ class SectionTile extends StatelessWidget {
                 IconButton(
                   tooltip: isFavorite ? 'إزالة من المحفوظات' : 'حفظ في المفضلة',
                   onPressed: onFavorite,
-                  icon: Icon(isFavorite ? Icons.bookmark : Icons.bookmark_border, color: isFavorite ? gold : const Color(0xFF87938D)),
+                  icon: Icon(isFavorite ? Icons.bookmark : Icons.bookmark_border, color: isFavorite ? gold : const Color(0xFF8394A2)),
                 )
               else
                 const Icon(Icons.chevron_left_rounded, color: gold),
@@ -921,7 +921,7 @@ class SectionScreen extends StatelessWidget {
           const SizedBox(height: 14),
           const Text(
             'المادة المعروضة هنا خلاصة تعليمية بالمعنى اعتماداً على الكتاب، وليست بديلاً عن الرجوع إلى نص المسألة في المصدر عند الحاجة إلى التفصيل.',
-            style: TextStyle(color: Color(0xFF7B8882), fontSize: 11, height: 1.7),
+            style: TextStyle(color: Color(0xFF6B8090), fontSize: 11, height: 1.7),
           ),
         ],
       ),
@@ -995,7 +995,7 @@ class QuizTab extends StatelessWidget {
                             const Icon(Icons.edit_note_rounded, color: gold, size: 25),
                             const SizedBox(width: 10),
                             Expanded(child: Text(entry.key.title, style: const TextStyle(color: forest, fontWeight: FontWeight.w800, fontSize: 13))),
-                            Text(entry.value.toString() + ' سؤال', style: const TextStyle(color: Color(0xFF7E8B85), fontSize: 11)),
+                            Text(entry.value.toString() + ' سؤال', style: const TextStyle(color: Color(0xFF6B8090), fontSize: 11)),
                             const SizedBox(width: 5),
                             const Icon(Icons.chevron_left_rounded, color: gold),
                           ],
@@ -1008,7 +1008,7 @@ class QuizTab extends StatelessWidget {
               const SizedBox(height: 8),
               const Text(
                 'تنبيه: أسئلة هذا القسم تدريبية صيغت من موضوعات الكتاب؛ فالنسخة المصوّرة المرفوعة لا تتضمن بنك أسئلة مستقلّاً أو أسئلة اختيار من متعدد جاهزة.',
-                style: TextStyle(color: Color(0xFF7B8882), fontSize: 11, height: 1.8),
+                style: TextStyle(color: Color(0xFF6B8090), fontSize: 11, height: 1.8),
               ),
             ]),
           ),
@@ -1110,7 +1110,7 @@ class _QuizScreenState extends State<QuizScreen> {
           ..._question.options.asMap().entries.map((entry) {
             final isChosen = _selected == entry.key;
             final isCorrect = _question.answer == entry.key;
-            Color border = const Color(0xFFE4E0D7);
+            Color border = const Color(0xFFE1E9EF);
             Color fill = Colors.white;
             if (_selected != null && isCorrect) {
               border = const Color(0xFF4A9A70);
@@ -1161,14 +1161,14 @@ class _QuizScreenState extends State<QuizScreen> {
                   Text(
                     _selected == _question.answer ? 'إجابة صحيحة' : 'الإجابة الصحيحة: ' + _question.options[_question.answer],
                     style: TextStyle(
-                      color: _selected == _question.answer ? const Color(0xFF28734D) : const Color(0xFF8E523B),
+                      color: _selected == _question.answer ? const Color(0xFF28734D) : const Color(0xFF9A553E),
                       fontWeight: FontWeight.w900,
                     ),
                   ),
                   const SizedBox(height: 5),
                   Text(_question.explanation, style: const TextStyle(color: ink, fontSize: 12, height: 1.7)),
                   const SizedBox(height: 4),
-                  Text('موضع المراجعة: ص ' + _question.page + ' من الكتاب', style: const TextStyle(color: Color(0xFF6F7B74), fontSize: 10)),
+                  Text('موضع المراجعة: ص ' + _question.page + ' من الكتاب', style: const TextStyle(color: Color(0xFF6B8090), fontSize: 10)),
                 ],
               ),
             ),
@@ -1239,7 +1239,7 @@ class _QuizScreenState extends State<QuizScreen> {
                 Text(entry.value.prompt, style: const TextStyle(color: forest, fontWeight: FontWeight.w800, height: 1.6)),
                 const SizedBox(height: 6),
                 Text('الصحيح: ' + entry.value.options[entry.value.answer], style: const TextStyle(color: Color(0xFF28734D), fontSize: 12)),
-                Text('المصدر: ص ' + entry.value.page, style: const TextStyle(color: Color(0xFF7B8882), fontSize: 10)),
+                Text('المصدر: ص ' + entry.value.page, style: const TextStyle(color: Color(0xFF6B8090), fontSize: 10)),
               ],
             ),
           )),
@@ -1374,7 +1374,7 @@ class _PageGuideScreenState extends State<PageGuideScreen> {
                 Text(
                   '${filtered.length} / ${bookPageNotes.length}',
                   style: const TextStyle(
-                    color: Color(0xFF77857F),
+                    color: Color(0xFF6B8090),
                     fontSize: 12,
                   ),
                 ),
