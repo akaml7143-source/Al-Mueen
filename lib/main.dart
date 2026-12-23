@@ -3,12 +3,12 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'data/book_data.dart';
 
-const Color forest = Color(0xFF123F43);
-const Color forestLight = Color(0xFF176B68);
-const Color gold = Color(0xFFC69A45);
-const Color goldSoft = Color(0xFFF3E8D0);
-const Color paper = Color(0xFFF7F6F1);
-const Color ink = Color(0xFF273638);
+const Color forest = Color(0xFF35564E);
+const Color forestLight = Color(0xFF6C8A7D);
+const Color gold = Color(0xFFB99A6F);
+const Color goldSoft = Color(0xFFEEE6D9);
+const Color paper = Color(0xFFF5F6F1);
+const Color ink = Color(0xFF293A34);
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -38,17 +38,17 @@ class AlMueenApp extends StatelessWidget {
         ),
         scaffoldBackgroundColor: paper,
         appBarTheme: const AppBarTheme(
-          backgroundColor: forest,
-          foregroundColor: Colors.white,
+          backgroundColor: paper,
+          foregroundColor: forest,
           centerTitle: true,
           elevation: 0,
           scrolledUnderElevation: 1,
           titleTextStyle: TextStyle(
-            color: Colors.white,
+            color: forest,
             fontSize: 18,
             fontWeight: FontWeight.w800,
           ),
-          iconTheme: IconThemeData(color: Colors.white),
+          iconTheme: IconThemeData(color: forest),
         ),
         inputDecorationTheme: InputDecorationTheme(
           filled: true,
@@ -61,7 +61,7 @@ class AlMueenApp extends StatelessWidget {
           ),
           enabledBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(15),
-            borderSide: const BorderSide(color: Color(0xFFE1E9EF)),
+            borderSide: const BorderSide(color: Color(0xFFE0E6DF)),
           ),
           focusedBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(15),
@@ -76,7 +76,7 @@ class AlMueenApp extends StatelessWidget {
           bodyMedium: TextStyle(color: ink, height: 1.8, fontSize: 15),
         ),
         navigationBarTheme: NavigationBarThemeData(
-          backgroundColor: Colors.white,
+          backgroundColor: const Color(0xFFFCFCF9),
           indicatorColor: goldSoft,
           height: 72,
           labelTextStyle: WidgetStateProperty.resolveWith((states) =>
@@ -142,57 +142,106 @@ class IntroductionScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: forest,
+      backgroundColor: paper,
       body: SafeArea(
         child: LayoutBuilder(
           builder: (context, constraints) {
             return SingleChildScrollView(
-              padding: const EdgeInsets.fromLTRB(22, 22, 22, 26),
+              padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 22),
               child: ConstrainedBox(
-                constraints: BoxConstraints(minHeight: constraints.maxHeight - 48),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    const BookCoverCard(height: 320),
-                    const SizedBox(height: 24),
-                    const Text(
-                      'مقدمة الكتاب',
-                      style: TextStyle(color: goldSoft, fontSize: 22, fontWeight: FontWeight.w800),
-                    ),
-                    const SizedBox(height: 12),
-                    const Text(
-                      'أُعدّ هذا الدليل في قسم الشؤون الدينية – شعبة التبليغ الديني في العتبة العباسية المقدسة، ليكون معيناً للمتقدمين للاختبار الديني.',
-                      textAlign: TextAlign.center,
-                      style: TextStyle(color: Colors.white, height: 1.9, fontSize: 15),
-                    ),
-                    const SizedBox(height: 10),
-                    const Text(
-                      'ينظم الكتاب مادته في جانب عملي يتناول أحكام العبادة، وجانب نظري يعرض أصول الدين وفروعه ومسائل دينية أساسية. وقد روعي في هذا التطبيق ترتيب الموضوعات على وفق فهرس الكتاب.',
-                      textAlign: TextAlign.center,
-                      style: TextStyle(color: Color(0xFFE5EDF2), height: 1.9, fontSize: 14),
-                    ),
-                    const SizedBox(height: 24),
-                    SizedBox(
-                      width: double.infinity,
-                      child: FilledButton.icon(
-                        onPressed: onStart,
-                        icon: const Icon(Icons.arrow_forward_rounded),
-                        label: const Text('ابدأ استخدام التطبيق'),
-                        style: FilledButton.styleFrom(
-                          backgroundColor: gold,
-                          foregroundColor: forest,
-                          padding: const EdgeInsets.symmetric(vertical: 16),
-                          textStyle: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16),
+                constraints: BoxConstraints(minHeight: constraints.maxHeight - 44),
+                child: Center(
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 420),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Container(
+                          width: 164,
+                          height: 164,
+                          padding: const EdgeInsets.all(12),
+                          decoration: BoxDecoration(
+                            color: Colors.white,
+                            borderRadius: BorderRadius.circular(34),
+                            border: Border.all(color: const Color(0xFFE1E5DC)),
+                            boxShadow: const [
+                              BoxShadow(
+                                color: Color(0x1235564E),
+                                blurRadius: 24,
+                                offset: Offset(0, 10),
+                              ),
+                            ],
+                          ),
+                          child: ClipRRect(
+                            borderRadius: BorderRadius.circular(24),
+                            child: Image.asset(
+                              'M_icon.png',
+                              key: const ValueKey('app-intro-icon'),
+                              fit: BoxFit.contain,
+                              errorBuilder: (context, error, stackTrace) => const Icon(
+                                Icons.menu_book_rounded,
+                                color: forest,
+                                size: 82,
+                              ),
+                            ),
+                          ),
                         ),
-                      ),
+                        const SizedBox(height: 26),
+                        const Text(
+                          'المعين',
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            color: forest,
+                            fontSize: 32,
+                            fontWeight: FontWeight.w900,
+                            height: 1.25,
+                          ),
+                        ),
+                        const SizedBox(height: 8),
+                        const Text(
+                          'في اختبار المتقدمين للتعيين',
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            color: Color(0xFF718079),
+                            fontSize: 15,
+                            height: 1.7,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                        const SizedBox(height: 34),
+                        SizedBox(
+                          width: double.infinity,
+                          child: FilledButton.icon(
+                            onPressed: onStart,
+                            icon: const Icon(Icons.menu_book_rounded),
+                            label: const Text('الدخول إلى الكتاب'),
+                            style: FilledButton.styleFrom(
+                              backgroundColor: forest,
+                              foregroundColor: Colors.white,
+                              padding: const EdgeInsets.symmetric(vertical: 17),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(18),
+                              ),
+                              textStyle: const TextStyle(
+                                fontWeight: FontWeight.w800,
+                                fontSize: 16,
+                              ),
+                            ),
+                          ),
+                        ),
+                        const SizedBox(height: 18),
+                        const Text(
+                          'دليل منظم للمراجعة والاختبارات التدريبية',
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            color: Color(0xFF879188),
+                            fontSize: 12,
+                            height: 1.6,
+                          ),
+                        ),
+                      ],
                     ),
-                    const SizedBox(height: 12),
-                    const Text(
-                      'المصدر الأساس: المعين في اختبار المتقدمين للتعيين',
-                      textAlign: TextAlign.center,
-                      style: TextStyle(color: goldSoft, fontSize: 11),
-                    ),
-                  ],
+                  ),
                 ),
               ),
             );
@@ -496,7 +545,7 @@ class HomeTab extends StatelessWidget {
       slivers: [
         SliverAppBar(
           pinned: true,
-          backgroundColor: forest,
+          backgroundColor: paper,
           title: const Text('المعين'),
           actions: [
             IconButton(
@@ -557,7 +606,7 @@ class HomeTab extends StatelessWidget {
               const SizedBox(height: 8),
               const Text(
                 'ملاحظة: صياغة الشرح والأسئلة في التطبيق تعليمية موجزة وبالمعنى، مع المحافظة على عناوين الكتاب ومواضعها. يُرجع إلى المرجع عند الحاجة إلى اللفظ والتفصيل.',
-                style: TextStyle(color: Color(0xFF657B8C), fontSize: 11, height: 1.7),
+                style: TextStyle(color: Color(0xFF718079), fontSize: 11, height: 1.7),
               ),
             ]),
           ),
@@ -580,7 +629,7 @@ class SectionHeading extends StatelessWidget {
         Text(title, style: Theme.of(context).textTheme.titleLarge),
         if (subtitle != null) ...[
           const SizedBox(height: 3),
-          Text(subtitle!, style: const TextStyle(color: Color(0xFF6B8090), fontSize: 12)),
+          Text(subtitle!, style: const TextStyle(color: Color(0xFF718079), fontSize: 12)),
         ],
       ],
     );
@@ -1138,7 +1187,7 @@ class _QuizScreenState extends State<QuizScreen> {
                         height: 28,
                         alignment: Alignment.center,
                         decoration: BoxDecoration(color: goldSoft.withValues(alpha: .6), shape: BoxShape.circle),
-                        child: Text(String.fromCharCode(0x0623 + entry.key), style: const TextStyle(color: forest, fontWeight: FontWeight.w900)),
+                        child: Text(const ['أ', 'ب', 'ج'][entry.key], style: const TextStyle(color: forest, fontWeight: FontWeight.w900)),
                       ),
                       const SizedBox(width: 11),
                       Expanded(child: Text(entry.value, style: const TextStyle(color: ink, height: 1.6, fontSize: 14))),
@@ -1393,7 +1442,7 @@ class _PageGuideScreenState extends State<PageGuideScreen> {
                   decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(15),
-                    border: Border.all(color: const Color(0xFFE1E9EF)),
+                    border: Border.all(color: const Color(0xFFE0E6DF)),
                   ),
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.start,

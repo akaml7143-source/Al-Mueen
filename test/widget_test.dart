@@ -42,7 +42,7 @@ void main() {
       final sectionQuestions = questionBank
           .where((question) => question.sectionId == section.id)
           .toList();
-      expect(sectionQuestions.length, greaterThanOrEqualTo(4),
+      expect(sectionQuestions.length, greaterThanOrEqualTo(5),
           reason: 'Insufficient quiz questions for ${section.title}');
     }
 
@@ -58,11 +58,11 @@ void main() {
 
     for (final question in questionBank) {
       expect(question.prompt.trim(), isNotEmpty);
-      expect(question.options, hasLength(4), reason: question.prompt);
-      expect(question.options.toSet(), hasLength(4), reason: question.prompt);
+      expect(question.options, hasLength(3), reason: question.prompt);
+      expect(question.options.toSet(), hasLength(3), reason: question.prompt);
       expect(question.options.every((option) => option.trim().isNotEmpty), isTrue,
           reason: question.prompt);
-      expect(question.answer, inInclusiveRange(0, 3), reason: question.prompt);
+      expect(question.answer, inInclusiveRange(0, 2), reason: question.prompt);
       expect(question.explanation.trim(), isNotEmpty, reason: question.prompt);
       expect(question.page.trim(), isNotEmpty, reason: question.prompt);
     }
@@ -80,15 +80,16 @@ void main() {
     await tester.pumpWidget(const AlMueenApp());
     await tester.pumpAndSettle();
 
-    expect(find.text('مقدمة الكتاب'), findsOneWidget);
-    expect(find.text('ابدأ استخدام التطبيق'), findsOneWidget);
+    expect(find.text('المعين'), findsOneWidget);
+    expect(find.byKey(const ValueKey('app-intro-icon')), findsOneWidget);
+    expect(find.text('الدخول إلى الكتاب'), findsOneWidget);
   });
 
   testWidgets('introduction opens the app and its index', (tester) async {
     await tester.pumpWidget(const AlMueenApp());
     await tester.pumpAndSettle();
 
-    final startButton = find.text('ابدأ استخدام التطبيق');
+    final startButton = find.text('الدخول إلى الكتاب');
     await tester.ensureVisible(startButton);
     await tester.pumpAndSettle();
     await tester.tap(startButton);

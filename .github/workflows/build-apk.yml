@@ -44,8 +44,10 @@ jobs:
       - name: Generate Android launcher icons from M_icon.png
         run: dart run flutter_launcher_icons
 
-      - name: Verify generated launcher icon
+      - name: Verify generated launcher icon and intro image
         run: |
+          test -s M_icon.png
+          grep -Fq '    - M_icon.png' pubspec.yaml
           test -s android/app/src/main/res/mipmap-mdpi/ic_launcher.png
           test -s android/app/src/main/res/mipmap-hdpi/ic_launcher.png
           test -s android/app/src/main/res/mipmap-xhdpi/ic_launcher.png
@@ -84,7 +86,7 @@ jobs:
           "$APKSIGNER" verify --verbose "$APK"
           "$APKSIGNER" verify --print-certs "$APK"
 
-          "$AAPT" dump badging "$APK" | grep -F "package: name='com.akaml7143.almueen' versionCode='7' versionName='1.1.2'"
+          "$AAPT" dump badging "$APK" | grep -F "package: name='com.akaml7143.almueen' versionCode='8' versionName='1.1.3'"
           "$AAPT" dump badging "$APK" | grep -F "sdkVersion:'24'"
           "$AAPT" dump badging "$APK" | grep -F "application-label:'المعين'"
 
@@ -93,7 +95,7 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: Al-Mueen-APK-v1.1.2-build7
+          name: Al-Mueen-APK-v1.1.3-build8
           path: build/app/outputs/flutter-apk/app-release.apk
           if-no-files-found: error
           retention-days: 14
